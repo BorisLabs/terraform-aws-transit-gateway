@@ -7,6 +7,9 @@ locals {
   all_attachment_ids = var.tgw_attachment_id != "" ? [var.tgw_attachment_id] : var.tgw_attachment_ids
 
   tgw_route_rtb = element(concat(aws_ec2_transit_gateway_route_table.this.*.id, [var.alt_tgw_route_table_id]), 0)
+
+  # Only the gateway owner can manage default route table membership. For a shared gateway the provider reports both flags as true without reading them, so leave them unset there.
+  tgw_is_shared = var.attach_to_vpc && !var.create_tgw ? one(data.aws_ec2_transit_gateway.attach_target[*].owner_id) != data.aws_caller_identity.this.account_id : false
 }
 
 resource "aws_ec2_transit_gateway" "this" {
@@ -41,8 +44,8 @@ resource "aws_ec2_transit_gateway_vpc_attachment" "this" {
 
   transit_gateway_id = local.tgw_id
 
-  transit_gateway_default_route_table_association = var.tgw_route_table_association
-  transit_gateway_default_route_table_propagation = var.tgw_route_table_propagation
+  transit_gateway_default_route_table_association = local.tgw_is_shared ? null : var.tgw_route_table_association
+  transit_gateway_default_route_table_propagation = local.tgw_is_shared ? null : var.tgw_route_table_propagation
 
   tags = merge(var.default_tags, var.tgw_tags)
 }
