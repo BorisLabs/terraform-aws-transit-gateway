@@ -1,5 +1,12 @@
 All notable changes to this terraform will be documented in this file.
 
+## [1.1.2](https://github.com/BorisLabs/terraform-aws-transit-gateway/compare/v1.1.1...v1.1.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* leave default route table flags unset for shared transit gateways ([e77f312](https://github.com/BorisLabs/terraform-aws-transit-gateway/commit/e77f3126dfaeab36379a25e3c4a1c07c801d7313))
+
 ## [1.1.1](https://github.com/BorisLabs/terraform-aws-transit-gateway/compare/v1.1.0...v1.1.1) (2026-03-25)
 
 
