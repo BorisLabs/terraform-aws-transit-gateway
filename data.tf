@@ -14,3 +14,9 @@ data "aws_subnets" "subnets" {
     values = [data.aws_vpc.default.id]
   }
 }
+
+data "aws_ec2_transit_gateway" "attach_target" {
+  count = var.attach_to_vpc && !var.create_tgw ? 1 : 0
+
+  id = var.tgw_id
+}
